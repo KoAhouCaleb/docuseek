@@ -1,0 +1,134 @@
+{
+  "name": "docuseek",
+  "displayName": "DocuSeek: Codebase RAG Sync",
+  "description": "Keeps a self-hosted RAGFlow knowledge base in sync with your codebase at function/class granularity, and exposes it to LLM coding agents via an embedded MCP server.",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "docuseek",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "docuseek.openConfigPanel",
+        "title": "DocuSeek: Open Configuration Panel"
+      },
+      {
+        "command": "docuseek.resyncProject",
+        "title": "DocuSeek: Resync Entire Project"
+      },
+      {
+        "command": "docuseek.resyncFile",
+        "title": "DocuSeek: Resync Current File"
+      },
+      {
+        "command": "docuseek.restartMcpServer",
+        "title": "DocuSeek: Restart MCP Server"
+      },
+      {
+        "command": "docuseek.testRagflowConnection",
+        "title": "DocuSeek: Test RAGFlow Connection"
+      }
+    ],
+    "configuration": {
+      "title": "DocuSeek",
+      "properties": {
+        "docuseek.ragflow.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Base URL of the self-hosted RAGFlow instance for this project."
+        },
+        "docuseek.ragflow.datasetId": {
+          "type": "string",
+          "default": "",
+          "description": "RAGFlow dataset ID for this workspace. Populated automatically on first activation if empty."
+        },
+        "docuseek.ragflow.updateStrategy": {
+          "type": "string",
+          "enum": [
+            "update",
+            "deleteRecreate"
+          ],
+          "default": "update",
+          "description": "Whether to use RAGFlow's chunk update endpoint (assumed to re-embed) or always delete+recreate the chunk on docstring change. Switch to 'deleteRecreate' if empirical testing (via Test RAGFlow Connection) shows update() does not re-embed."
+        },
+        "docuseek.secrets.backend": {
+          "type": "string",
+          "enum": [
+            "plaintext",
+            "vscodeSecretStorage"
+          ],
+          "default": "plaintext",
+          "description": "Where RAGFlow API keys are stored. 'plaintext' is the development-time default; switch to 'vscodeSecretStorage' for production use. TODO: flip the default once the project matures."
+        },
+        "docuseek.sync.debounceMs": {
+          "type": "number",
+          "default": 1500,
+          "description": "Debounce interval (ms) before running the sync pipeline after a file change settles."
+        },
+        "docuseek.sync.maxConcurrentRagflowCalls": {
+          "type": "number",
+          "default": 6,
+          "description": "Maximum number of in-flight RAGFlow API calls across all files at once."
+        },
+        "docuseek.ignore.extraPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional gitignore-style patterns (beyond .gitignore and .ragignore) for files to exclude from sync."
+        },
+        "docuseek.cleanup.steps": {
+          "type": "object",
+          "default": {},
+          "description": "Per-step overrides for the docstring cleanup pipeline, keyed by step id (e.g. 'python.stripSignatureBoilerplate'). Omit a key to use its default enabled state."
+        },
+        "docuseek.mcp.port": {
+          "type": "number",
+          "default": 47821,
+          "description": "Port the embedded MCP server (Streamable HTTP) listens on, bound to localhost."
+        },
+        "docuseek.mcp.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the embedded MCP server automatically on extension activation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit -p ./ && tsc --noEmit -p ./src/webview/media && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "npm run compile",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.16.0",
+    "@typescript-eslint/parser": "^7.16.0",
+    "esbuild": "^0.23.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.9.3",
+    "vitest": "^2.0.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "better-sqlite3": "^11.3.0",
+    "ignore": "^5.3.2",
+    "zod": "^3.23.8"
+  }
+}

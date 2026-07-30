@@ -1,0 +1,14 @@
+.vscode/**
+.vscode-test/**
+src/**
+test/**
+out/**
+.gitignore
+.eslintrc.json
+tsconfig.json
+esbuild.js
+vitest.config.ts
+**/*.map
+**/.gitkeep
+node_modules/**
+!node_modules/better-sqlite3/**

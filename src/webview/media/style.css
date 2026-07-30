@@ -1,0 +1,58 @@
+body {
+  font-family: var(--vscode-font-family, sans-serif);
+  color: var(--vscode-foreground);
+  padding: 0 1rem 2rem;
+}
+section {
+  border-bottom: 1px solid var(--vscode-panel-border, #444);
+  padding: 1rem 0;
+}
+h2 {
+  margin-bottom: 0.5rem;
+}
+label {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+input[type='text'],
+input[type='password'],
+input[type='number'],
+textarea {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+}
+textarea {
+  min-height: 4rem;
+}
+.button-row {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.form-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+li.ok {
+  color: var(--vscode-testing-iconPassed, #4caf50);
+}
+li.fail {
+  color: var(--vscode-testing-iconFailed, #f44336);
+}
